@@ -376,7 +376,10 @@ function twToday(){const n=new Date();const t=new Date(n.getTime()+n.getTimezone
   const start=Date.UTC(2026,11,5),end=Date.UTC(2026,11,10),today=twToday(),d=Math.round((start-today)/864e5);
   const c=document.getElementById("count");
   if(d>0)document.getElementById("countN").textContent=d;
-  else if(today<=end)c.innerHTML=`<span>旅行第</span><b>${Math.round((today-start)/864e5)+1}</b><span>天</span>`;
+  else if(today<=end){
+    const n=Math.round((today-start)/864e5)+1,left=Math.round((end-today)/864e5);
+    c.innerHTML=left>0?`<span>旅行第 ${n} 天・還剩</span><b>${left}</b><span>天</span>`:`<span>旅行第 ${n} 天・</span><b>最後一天</b>`;
+  }
   else c.innerHTML=`<span>旅程完成，下次見</span>`;
 })();
 
